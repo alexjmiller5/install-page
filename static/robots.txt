@@ -1,0 +1,3 @@
+# Private install page behind Cloudflare Access
+User-agent: *
+Disallow: /

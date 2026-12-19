@@ -1,0 +1,15 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "install-page",
+	"compatibility_date": "2026-07-06",
+	"compatibility_flags": ["nodejs_als"],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"workers_dev": true,
+	"preview_urls": false,
+	// One object per listed app (key builds/<bundle id>), metadata on the object.
+	"r2_buckets": [{ "binding": "BUILDS", "bucket_name": "install-page-builds" }]
+}
