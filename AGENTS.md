@@ -27,9 +27,11 @@ taps Install.
   the entry; `DELETE /api/builds/<bundle>`; files at
   `/b/<bundle>/<per-upload token>/{manifest.plist,app.ipa}` (no query string:
   iOS ignores manifest URLs with one). Workers cap request bodies at 100 MB.
-- Open question: whether iOS's installer reaches the manifest and .ipa
-  through Access. If a real install fails, add the file paths as a Bypass
-  (`--public-path /b/`), relying on the per-upload token.
+- The file paths `/b/*` bypass Access (the iOS installer sends no Access
+  cookie), so the per-upload token in the path is their only guard. Rerun
+  Access as `cf-access.py --name install-page --domain <host> --email <owner>
+  --pwa --public-path '/b/*' --service-token ...` (a bare `/b/` does not
+  match subpaths).
 
 ## Architecture rules
 
